@@ -1,20 +1,22 @@
-require("dotenv").config();
-
 const { MongoClient } = require("mongodb");
 
-const uri = process.env.MONGO_URI;
+const uri =
+  "mongodb+srv://gauravpatil191d_db_user:35Z0S8QrAkBTwC2W@personal-book-manager.pdfdo2u.mongodb.net/personal-book-manager?retryWrites=true&w=majority&appName=personal-book-manager";
 
-(async () => {
+async function run() {
   try {
-    console.log("Connecting...");
     const client = new MongoClient(uri);
+
+    console.log("Connecting...");
 
     await client.connect();
 
-    console.log("✅ Connected");
+    console.log("✅ Connected Successfully");
 
     await client.close();
   } catch (err) {
     console.error(err);
   }
-})();
+}
+
+run();  
