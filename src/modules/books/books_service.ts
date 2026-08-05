@@ -57,19 +57,23 @@ import crypto from "crypto";
         notes : string,
         tags : string[],
     ){
+        const updatePayload: Record<string, any> = {
+            updated_at: new Date(),
+        };
+        if (title !== undefined) updatePayload.title = title;
+        if (author !== undefined) updatePayload.author = author;
+        if (description !== undefined) updatePayload.description = description;
+        if (status !== undefined) updatePayload.status = status;
+        if (notes !== undefined) updatePayload.notes = notes;
+        if (tags !== undefined) updatePayload.tags = tags;
+        if (cover_image) {
+            updatePayload.cover_image = cover_image;
+        }
+
         let updated = await BooksRepository.updateBook(
             user_generated_id,
             book_generated_id,
-            {
-                title,
-                author,
-                description,
-                status,
-                updated_at: new Date(),
-                cover_image,
-                notes,
-                tags,
-            }
+            updatePayload
         )
           if (!updated) {
       throw new Error("Book not found");

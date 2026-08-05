@@ -69,7 +69,7 @@ class BooksController {
         try {
             const cover_image = req.file
                 ? `/uploads/books/${req.file.filename}`
-                : "";
+                : req.body.cover_image || "";
             const user_generated_id = req.user.user_generated_id;
             const { book_generated_id, title, author, description, notes, status, } = req.body;
             const tags = req.body.tags

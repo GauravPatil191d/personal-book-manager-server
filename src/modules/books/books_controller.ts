@@ -112,8 +112,8 @@ export default class BooksController {
   ) {
     try {
       const cover_image = req.file
-    ? `/uploads/books/${req.file.filename}`
-    : "";
+        ? `/uploads/books/${req.file.filename}`
+        : req.body.cover_image || "";
       const user_generated_id = (req as any).user.user_generated_id;
 
       const {

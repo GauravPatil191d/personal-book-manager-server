@@ -38,16 +38,25 @@ class BooksService {
     }
     // Update book 
     static async updateBookByIdService(user_generated_id, book_generated_id, title, description, author, status, cover_image, notes, tags) {
-        let updated = await books_repository_1.default.updateBook(user_generated_id, book_generated_id, {
-            title,
-            author,
-            description,
-            status,
+        const updatePayload = {
             updated_at: new Date(),
-            cover_image,
-            notes,
-            tags,
-        });
+        };
+        if (title !== undefined)
+            updatePayload.title = title;
+        if (author !== undefined)
+            updatePayload.author = author;
+        if (description !== undefined)
+            updatePayload.description = description;
+        if (status !== undefined)
+            updatePayload.status = status;
+        if (notes !== undefined)
+            updatePayload.notes = notes;
+        if (tags !== undefined)
+            updatePayload.tags = tags;
+        if (cover_image) {
+            updatePayload.cover_image = cover_image;
+        }
+        let updated = await books_repository_1.default.updateBook(user_generated_id, book_generated_id, updatePayload);
         if (!updated) {
             throw new Error("Book not found");
         }
